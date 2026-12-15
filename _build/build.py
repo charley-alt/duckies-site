@@ -764,3 +764,49 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 /s/Fee-list-2026.pdf /files/duckies-fee-list-2026.pdf 301
 """)
 print("built", len(urls), "pages")
+
+# ---------------------------------------------------------------- homepage-only preview
+# HOMEPAGE_ONLY = True hides the inner pages: the homepage links to its own sections,
+# and deploy.sh leaves the inner page folders out of the repo. Set False to launch them.
+HOMEPAGE_ONLY = True
+if HOMEPAGE_ONLY:
+    s = (ROOT / "index.html").read_text()
+    R = [
+     ('<a href="about/">About us</a>\n      <a href="a-day-at-duckies/">A day at Duckies</a>\n      <a href="holiday-club/">Holiday club</a>\n      <a href="fees-and-funding/">Fees &amp; funding</a>\n      <a href="parents/">Parents</a>',
+      '<a href="#about">About us</a>\n      <a href="#days">A day at Duckies</a>\n      <a href="#team">Our team</a>\n      <a href="#holiday">Holiday club</a>\n      <a href="#fees">Fees &amp; funding</a>'),
+     ('href="a-day-at-duckies/" style="--c: #FFE27A', 'href="#days" style="--c: #FFE27A'),
+     ('href="holiday-club/" style="--c: #FFB8D1', 'href="#holiday" style="--c: #FFB8D1'),
+     ('href="fees-and-funding/" style="--c: #A8DAF5', 'href="#fees" style="--c: #A8DAF5'),
+     ('href="parents/" style="--c: #CDB8FF; --m: var(--splat-1); --tilt: 2deg"><h3>Parents</h3><p>Term dates &amp; info</p>',
+      'href="#team" style="--c: #CDB8FF; --m: var(--splat-1); --tilt: 2deg"><h3>Our team</h3><p>Meet the flock</p>'),
+     ('<a class="text-link" href="about/">More about us →</a>', ''),
+     ('<a class="text-link" href="a-day-at-duckies/">See a day at Duckies →</a>', ''),
+     ('<p class="team__more">Fancy joining the flock? <a href="careers/">Careers at Duckies →</a></p>', ''),
+     ('<a class="btn" href="holiday-club/">About holiday club</a><a href="parents/#term-dates"><strong>See term dates</strong></a>',
+      '<a class="btn" href="#contact">Ask about holiday club</a>'),
+     ('<p style="text-align: center; margin-top: 28px"><a class="text-link" href="about/#reviews">Read more reviews →</a></p>', ''),
+     ('<a class="btn btn--yellow" href="fees-and-funding/">See our fees</a>', '<a class="btn btn--yellow" href="#contact">Ask about fees</a>'),
+     ('href="contact/"', 'href="#contact"'),
+    ]
+    for a, b in R:
+        assert a in s, a[:60]
+        s = s.replace(a, b)
+    s = re.sub(r'<nav class="footer__col" aria-label="For parents">.*?</nav>\s*<nav class="footer__col" aria-label="About Duckies">.*?</nav>',
+        '''<nav class="footer__col" aria-label="Explore">
+      <h2>Explore</h2>
+      <a href="#about">About us</a>
+      <a href="#days">A day at Duckies</a>
+      <a href="#holiday">Holiday club</a>
+      <a href="#fees">Fees &amp; funding</a>
+    </nav>
+    <nav class="footer__col" aria-label="Get in touch">
+      <h2>Get in touch</h2>
+      <a href="tel:+447534347346">07534 347346</a>
+      <a href="mailto:duckiespreschool@gmail.com">Email us</a>
+      <a href="#contact">Book a visit</a>
+    </nav>''', s, flags=re.S)
+    s = re.sub(r'\s*<nav aria-label="Legal">.*?</nav>', '', s, flags=re.S)
+    (ROOT / "index.html").write_text(s)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{SITE}/</loc><lastmod>2026-12-15</lastmod></url>\n</urlset>\n')
+    (ROOT / "_redirects").write_text("/about-1 / 302\n/facilities / 302\n/curriculum / 302\n/nutritian / 302\n/parent-app / 302\n/fees / 302\n/gallery / 302\n/reviews / 302\n/policies-procedures / 302\n/term-dates / 302\n/holiday-club / 302\n/careers / 302\n/contact / 302\n")
+    print("homepage-only mode")
