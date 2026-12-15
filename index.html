@@ -258,15 +258,15 @@
       <h2 class="section-title">Come and see us</h2>
       <p class="section-lead">The best way to get a feel for Duckies is a visit. Pop your details in and we'll be in touch to arrange a time.</p>
       <dl class="contact__list">
-        <div><dt>Find us</dt><dd>Duckies Pre-school Ltd, Braunton Road, Barnstaple, EX31 1LG<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Duckies+Pre-school+Braunton+Road+Barnstaple+EX31+1LG" target="_blank" rel="noopener">Get directions</a></dd></div>
-        <div><dt>Call</dt><dd><a href="tel:+447534347346">07534 347346</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:duckiespreschool@gmail.com">duckiespreschool@gmail.com</a></dd></div>
-        <div><dt>Open</dt><dd>Monday to Friday, 8am – 6pm, 51 weeks a year</dd></div>
+        <div style="--c: #FFE27A"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span><dt>Find us</dt><dd>Braunton Road, Barnstaple, EX31 1LG<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Duckies+Pre-school+Braunton+Road+Barnstaple+EX31+1LG" target="_blank" rel="noopener">Get directions</a></dd></span></div>
+        <div style="--c: #FFB8D1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg></span><span><dt>Call</dt><dd><a href="tel:+447534347346">07534 347346</a></dd></span></div>
+        <div style="--c: #A8DAF5"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span><dt>Email</dt><dd><a href="mailto:duckiespreschool@gmail.com">duckiespreschool@gmail.com</a></dd></span></div>
+        <div style="--c: #B5EAD1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span><dt>Open</dt><dd>Monday to Friday, 8am – 6pm<br>51 weeks a year</dd></span></div>
       </dl>
     </div>
 
     <form class="form-card" action="https://api.web3forms.com/submit" method="POST" data-web3forms novalidate>
-      <h3>Book a visit</h3>
+      <div class="form-card__head"><h3>Book a visit</h3><p>It only takes a minute. We'll call or email you back.</p></div>
       <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
       <input type="hidden" name="subject" value="New visit request — Duckies website">
       <input type="hidden" name="from_name" value="Duckies Daycare website">
@@ -279,14 +279,17 @@
         <label class="field" for="f-phone"><span>Phone</span><input id="f-phone" type="tel" name="Phone number" autocomplete="tel"></label>
       </div>
       <label class="field" for="f-email"><span>Email <span class="req">*</span></span><input id="f-email" type="email" name="email" autocomplete="email" required></label>
-      <label class="field" for="f-interest"><span>I'm interested in</span>
-        <select id="f-interest" name="Interested in">
-          <option>A nursery place (3 months – 5 years)</option>
-          <option>Holiday club (ages 2 – 8)</option>
-          <option>Something else</option>
-        </select>
-      </label>
-      <label class="field" for="f-message"><span>Your child's age, and anything else we should know <span class="req">*</span></span><textarea id="f-message" name="Message" rows="4" required></textarea></label>
+      <div class="field-row">
+        <label class="field" for="f-age"><span>Your child's age</span><input id="f-age" type="text" name="Child's age" placeholder="e.g. 14 months"></label>
+        <label class="field" for="f-interest"><span>Interested in</span>
+          <select id="f-interest" name="Interested in">
+            <option>Nursery place</option>
+            <option>Holiday club</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+      </div>
+      <label class="field" for="f-message"><span>Anything else we should know? <span class="req">*</span></span><textarea id="f-message" name="Message" rows="4" required placeholder="Days you're thinking of, start date, any questions…"></textarea></label>
       <button class="btn btn--yellow" type="submit">Send my request</button>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>

@@ -323,3 +323,5 @@ input, select, textarea, button { font: inherit; color: inherit; }
 /* Footer divider lines up with the content, not the padding */
 .footer__base { border-top: 0; position: relative; }
 .footer__base::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 2px dotted currentColor; opacity: .35; }
+
+.form-status:empty { display: none; }
