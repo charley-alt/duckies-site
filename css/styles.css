@@ -431,3 +431,8 @@ main, .site-footer { overflow-x: clip; }
 /* Footer divider lines up with the content, not the padding */
 .footer__base { border-top: 0; position: relative; }
 .footer__base::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 2px dotted currentColor; opacity: .35; }
+
+/* Designer credit */
+.footer__base { align-items: center; }
+.credit a { font-weight: 800; }
+@media (min-width: 761px) { .footer__base > span:first-child { flex: 1 1 auto; } .credit { order: 3; } }

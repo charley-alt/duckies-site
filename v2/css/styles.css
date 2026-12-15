@@ -325,3 +325,8 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .footer__base::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 2px dotted currentColor; opacity: .35; }
 
 .form-status:empty { display: none; }
+
+/* Designer credit */
+.footer__base { align-items: center; }
+.credit a { font-weight: 800; }
+@media (min-width: 761px) { .footer__base > span:first-child { flex: 1 1 auto; } .credit { order: 3; } }
