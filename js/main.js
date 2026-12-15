@@ -31,24 +31,35 @@
     onScroll();
   }
 
-  // Top banner: if it can't fit on one line, turn it into a scrolling ticker
+  // Top banner: always scrolls gently, as a seamless loop
   var topbar = document.querySelector('.topbar');
   if (topbar) {
     var wrap = topbar.querySelector('.topbar__wrap');
     var track = topbar.querySelector('.topbar__track');
-    var fit = function () {
-      track.querySelectorAll('[data-clone]').forEach(function (n) { n.remove(); });
-      topbar.classList.remove('is-ticker');
-      if (track.scrollWidth <= wrap.clientWidth + 1) return;
-      topbar.classList.add('is-ticker');
-      Array.prototype.slice.call(track.children).forEach(function (item) {
+    var originals = Array.prototype.slice.call(track.children);
+    var addCopy = function () {
+      originals.forEach(function (item) {
         var copy = item.cloneNode(true);
         copy.setAttribute('data-clone', '');
         copy.setAttribute('aria-hidden', 'true');
         copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
         track.appendChild(copy);
       });
-      // keep a calm, readable speed whatever the screen size (~45px a second)
+    };
+    var fit = function () {
+      track.querySelectorAll('[data-clone]').forEach(function (n) { n.remove(); });
+      topbar.classList.add('is-ticker');
+      // one "half" must be at least as wide as the screen, then the half is doubled
+      var setWidth = track.scrollWidth, copies = 1;
+      while (setWidth * copies < wrap.clientWidth) { addCopy(); copies++; }
+      var half = Array.prototype.slice.call(track.children);
+      half.forEach(function (item) {
+        var copy = item.cloneNode(true);
+        copy.setAttribute('data-clone', '');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+        track.appendChild(copy);
+      });
       track.style.setProperty('--dur', Math.round(track.scrollWidth / 2 / 45) + 's');
     };
     var t;
