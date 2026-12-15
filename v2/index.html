@@ -44,15 +44,6 @@
 <!-- Drawn shapes used around the page -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="duckling" viewBox="0 0 64 54">
-      <path d="M8 30 L2 24 L12 27 Z" fill="#FFD54A" stroke="#3B302C" stroke-width="2" stroke-linejoin="round"/>
-      <ellipse cx="28" cy="36" rx="21" ry="14" fill="#FFD54A" stroke="#3B302C" stroke-width="2"/>
-      <path d="M18 34 C 24 42, 34 42, 38 34" fill="none" stroke="#E8B917" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="43" cy="18" r="11" fill="#FFD54A" stroke="#3B302C" stroke-width="2"/>
-      <path d="M52 18 C 58 18, 62 20, 61 22 C 58 24, 54 23, 52 22 Z" fill="#FF9A3C" stroke="#3B302C" stroke-width="1.6" stroke-linejoin="round"/>
-      <circle cx="46" cy="15.5" r="1.9" fill="#3B302C"/>
-      <circle cx="44" cy="21.5" r="2.4" fill="#FFB0C4" opacity=".8"/>
-    </symbol>
     <symbol id="cloud" viewBox="0 0 120 60">
       <path d="M22 52 C 6 52, 4 34, 18 31 C 16 17, 34 10, 44 20 C 50 6, 76 6, 80 22 C 94 16, 110 26, 104 40 C 116 42, 114 54, 102 54 Z" fill="#fff"/>
     </symbol>
@@ -125,9 +116,10 @@
   </div>
   <div class="pond" aria-hidden="true">
     <div class="pond__ducks">
-      <svg viewBox="0 0 64 54" class="duckling duckling--sm"><use href="#duckling"/></svg>
-      <svg viewBox="0 0 64 54" class="duckling duckling--sm"><use href="#duckling"/></svg>
-      <svg viewBox="0 0 64 54" class="duckling duckling--lg"><use href="#duckling"/></svg>
+      <img class="pond__duck pond__duck--mum" src="images/duck-mum.webp" alt="" width="171" height="209">
+      <img class="pond__duck" src="images/duckling-book.webp" alt="" width="88" height="98">
+      <img class="pond__duck" src="images/duckling-bag.webp" alt="" width="83" height="100">
+      <img class="pond__duck" src="images/duckling-note.webp" alt="" width="96" height="99">
     </div>
     <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 40 C 160 10, 320 70, 480 40 S 800 10, 960 40 S 1280 70, 1440 36 V 100 H 0 Z" fill="#BFE4F7"/><path d="M0 64 C 180 44, 360 84, 540 62 S 900 44, 1080 64 S 1300 80, 1440 60 V 100 H 0 Z" fill="#FFFCF4"/></svg>
   </div>
@@ -220,7 +212,7 @@
     </div>
     <ol class="steps">
       <li class="step">
-        <div class="step__num" style="--c: #FFF0B8">1<svg viewBox="0 0 64 54" class="duckling" aria-hidden="true"><use href="#duckling"/></svg></div>
+        <div class="step__num" style="--c: #FFF0B8">1<img class="step__duck" src="images/duckling-bag.webp" alt="" width="83" height="100"></div>
         <h3>Say hello</h3>
         <p>Give us a call or pop your details in the form below. We'll get back to you soon.</p>
       </li>
@@ -303,7 +295,7 @@
 <section class="section visit" id="visit">
   <div class="wrap">
     <div class="visit__info">
-      <p class="eyebrow"><svg viewBox="0 0 64 54" class="duckling duckling--sm" aria-hidden="true"><use href="#duckling"/></svg> We'd love to meet you</p>
+      <p class="eyebrow"><img class="eyebrow__duck" src="images/duckling-book.webp" alt="" width="88" height="98"> We'd love to meet you</p>
       <h2 class="title">Come and say hello</h2>
       <p class="lead">Pop your details in and we'll be in touch to arrange a time that suits you. Little ones are very welcome too.</p>
       <dl class="contact-list">

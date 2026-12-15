@@ -50,6 +50,7 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .flip { transform: scaleX(-1); }
 
 /* Shared bits */
+.eyebrow__duck { height: 30px; width: auto; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--head); font-weight: 500; font-size: clamp(16px, 0.6vw + 13px, 19px); color: var(--pink-ink);
@@ -91,10 +92,10 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .site-header.is-scrolled { box-shadow: 0 4px 20px rgba(59, 48, 44, .07); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 10px; }
 .logo img { height: clamp(58px, 5.5vw, 82px); width: auto; }
-.nav { display: flex; align-items: center; gap: 26px; font-weight: 700; }
+.nav { display: flex; align-items: center; gap: 24px; font-weight: 700; font-size: 15px; }
 .nav a { text-decoration: none; }
 .nav a:not(.btn):hover { text-decoration: underline wavy var(--pond); text-underline-offset: 6px; }
-.nav .btn { min-height: 46px; padding: 8px 22px; font-size: 16px; }
+.nav .btn { min-height: 44px; padding: 8px 20px; font-size: 15px; }
 .menu-toggle {
   display: none; align-items: center; gap: 8px; min-height: 48px; padding: 6px 18px;
   background: var(--butter); border: 0; border-radius: 999px; font-weight: 800; cursor: pointer;
@@ -145,7 +146,9 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .cloud--3 { width: 120px; top: 4%; right: 3%; opacity: .9; }
 .pond { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(60px, 7vw, 100px); z-index: 1; }
 .pond > svg { width: 100%; height: 100%; display: block; }
-.pond__ducks { position: absolute; right: 8%; bottom: 46%; display: flex; align-items: flex-end; gap: 6px; z-index: 2; }
+.pond__ducks { position: absolute; right: 7%; bottom: 40%; display: flex; align-items: flex-end; gap: 10px; z-index: 2; }
+.pond__duck { height: clamp(34px, 3.4vw, 46px); width: auto; }
+.pond__duck--mum { height: clamp(62px, 6vw, 86px); margin-right: 6px; }
 @media (max-width: 600px) {
   .promises { grid-template-columns: 1fr; }
   .hero .btn-row .btn { flex: 1 1 100%; }
@@ -153,7 +156,9 @@ input, select, textarea, button { font: inherit; color: inherit; }
   .hero__badge img { width: 44px; height: 44px; }
   .hero__small { width: 36%; left: -2%; bottom: auto; top: -4%; }
   .cloud--1 { display: none; }
-  .pond__ducks { right: auto; left: 5%; }
+  .pond__ducks { right: auto; left: 5%; gap: 6px; }
+  .pond__duck { height: 28px; }
+  .pond__duck--mum { height: 52px; }
 }
 
 /* Reassurance cards */
@@ -191,7 +196,7 @@ input, select, textarea, button { font: inherit; color: inherit; }
   width: 78px; height: 78px; margin: 0 auto 16px; border-radius: 50%; background: var(--c);
   display: grid; place-items: center; font-family: var(--head); font-weight: 700; font-size: 30px; position: relative;
 }
-.step__num .duckling { position: absolute; width: 34px; right: -12px; bottom: -4px; }
+.step__duck { position: absolute; height: 40px; width: auto; right: -16px; bottom: -6px; }
 .step h3 { font-size: 22px; margin-bottom: 6px; }
 .step p { color: var(--soft-ink); font-size: 16px; max-width: 320px; margin-inline: auto; }
 .steps-cta { text-align: center; margin-top: 40px; }
@@ -296,10 +301,11 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .footer__base nav { display: flex; gap: 18px; }
 
 /* Gentle bob for the pond ducks */
-@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-3deg); } }
-.pond__ducks .duckling { animation: bob 3.2s ease-in-out infinite; }
-.pond__ducks .duckling:nth-child(2) { animation-delay: .4s; }
-.pond__ducks .duckling:nth-child(3) { animation-delay: .8s; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-3px) rotate(3deg); } }
+.pond__duck { animation: bob 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.pond__duck:nth-child(2) { animation-delay: .25s; }
+.pond__duck:nth-child(3) { animation-delay: .5s; }
+.pond__duck:nth-child(4) { animation-delay: .75s; }
 
 @media (min-width: 1600px) { body { font-size: 18.5px; } }
 @media (hover: none) { .btn:hover { transform: none; } }

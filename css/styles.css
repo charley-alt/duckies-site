@@ -120,10 +120,10 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .site-header.is-scrolled { box-shadow: 0 4px 18px rgba(58, 46, 42, 0.08); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 10px; }
 .logo img { height: clamp(58px, 6vw, 84px); width: auto; }
-.nav { display: flex; align-items: center; gap: 24px; font-weight: 800; }
+.nav { display: flex; align-items: center; gap: 22px; font-weight: 800; font-size: 15px; }
 .nav a { text-decoration: none; }
 .nav a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--butter); }
-.nav .btn { min-height: 46px; padding: 8px 20px; font-size: 16px; }
+.nav .btn { min-height: 44px; padding: 8px 18px; font-size: 15px; }
 .menu-toggle {
   display: none; align-items: center; gap: 8px;
   background: var(--butter); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 var(--ink);
