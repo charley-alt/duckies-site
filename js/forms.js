@@ -11,6 +11,15 @@ document.querySelectorAll("form[data-web3forms]").forEach((form) => {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
+    // Preview mode: the key hasn't been added yet, so explain kindly instead of failing
+    if (WEB3FORMS_KEY === "YOUR_ACCESS_KEY_HERE") {
+      if (status) {
+        status.classList.add("is-preview");
+        status.textContent = "Thanks! This form will be switched on when the new site goes live. For now, please call us on 07534 347346 or email duckiespreschool@gmail.com.";
+      }
+      return;
+    }
+
     const data = new FormData(form);
     data.set("access_key", WEB3FORMS_KEY);
     data.delete("redirect"); // JS path shows an inline message instead

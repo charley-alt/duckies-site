@@ -45,9 +45,11 @@ body {
   font-family: var(--body);
   font-size: clamp(16px, 1.05vw + 12px, 17px);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
 a { color: var(--ink); text-underline-offset: 3px; }
 a:hover { color: #000; }
 h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.15; margin: 0; }
@@ -218,7 +220,7 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .blob h3 { font-size: clamp(20px, 1vw + 14px, 24px); margin-bottom: 4px; }
 .blob p { font-size: 16px; }
 @media (max-width: 900px) { .blobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 420px) { .blob { padding: 10% 12%; } .blob h3 { font-size: 18px; } .blob p { font-size: 13.5px; line-height: 1.35; } }
+@media (max-width: 600px) { .blob { padding: 14% 18%; } .blob h3 { font-size: clamp(16px, 4.6vw, 20px); line-height: 1.15; } .blob p { font-size: clamp(12.5px, 3.4vw, 14px); line-height: 1.3; } }
 
 /* Waves */
 .wave { display: block; width: 100%; height: clamp(28px, 4vw, 50px); }
@@ -403,3 +405,13 @@ input, select, textarea, button { font: inherit; color: inherit; }
 @media (max-width: 600px) {
   .photo--main figcaption { bottom: auto; top: calc(var(--pad) + 11%); }
 }
+
+/* Form preview note (shown until the Web3Forms key is added) */
+.form-status.is-preview { color: var(--ink); background: var(--lemon, #FFF1C2); border-radius: 14px; padding: 10px 14px; font-weight: 700; }
+
+/* Keep decorative splats from ever widening the page */
+main, .site-footer { overflow-x: clip; }
+
+/* Footer divider lines up with the content, not the padding */
+.footer__base { border-top: 0; position: relative; }
+.footer__base::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 2px dotted currentColor; opacity: .35; }

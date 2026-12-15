@@ -11,13 +11,17 @@ Built by Gone Rogue Web Design. Hosted on Cloudflare Pages: no build step, outpu
 - `thank-you/` – no-JS form fallback page (noindex)
 - `_headers` – Cloudflare security headers and caching (CSP allows api.web3forms.com)
 
+## Versions
+- `/` – version 1 (paint-splat design) – live preview: https://duckies-site.pages.dev/
+- `/v2/` – version 2 (softer, parent-focused design, noindex) – live preview: https://duckies-site.pages.dev/v2/
+
 ## Forms
 - Receiving inbox: duckiespreschool@gmail.com
-- Web3Forms access key: **to add** – replace `YOUR_ACCESS_KEY_HERE` in `js/forms.js` and `index.html`
+- Web3Forms access key: **to add** – replace `YOUR_ACCESS_KEY_HERE` in `js/forms.js` and `index.html` (both versions). Until then the form shows a friendly 'switched on at launch' message instead of sending.
 
 ## To do
 - Web3Forms access key
 - Parent reviews section (removed for launch – add back with real reviews)
-- Term dates, Policies, Privacy and Cookies pages (footer links point at /term-dates/, /policies/, /privacy/, /cookies/)
+- Term dates, Policies, Privacy and Cookies: footer links currently point at the pages on the existing Squarespace site – rebuild these before moving the domain
 - Staff photos (optional – team circles show initials)
 - Point duckiespre-school.co.uk at Cloudflare Pages once approved (currently on Squarespace)
